@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz de Culture Générale</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 15px 30px;
+      background-color: #2196F3;
+      color: white;
+      border: none;
+      font-size: 1.2em;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background-color: #1976D2;
+    }
+  </style>
+</head>
+<body>
+  <h1>Culture Générale du SEFRAN BOARD GAME</h1>
+  <p>Cliquez sur le bouton "Lancez le Quiz" pour lancer une question au hasard
+    et revenez ensuite sur cette page d'acceuil pour lancer une nouvelle question.</p>
+  <button onclick="lancerQuiz()">Lancer le quiz</button>
+
+  <script>
+    function lancerQuiz() {
+      // Générer un numéro aléatoire entre 1 et 260
+      const randomNum = Math.floor(Math.random() * 260) + 1;
+      // Formater le numéro à deux chiffres (ex. 01, 02, ..., 260)
+      const formattedNum = randomNum.toString().padStart(2, '0');
+      // Rediriger vers le fichier HTML correspondant
+      window.location.href = `html_output/question_${formattedNum}.html`;
+    }
+  </script>
+</body>
+</html>
